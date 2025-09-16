@@ -1,10 +1,21 @@
-// my_printf.cpp -- изменение цвета и шрифта
+// my_printf.cpp -- изменение цвета и шрифта вывода
 
 #include <stdio.h>
 #include <stdarg.h>
-#include "my_printf.h"
 
-void colorPrintf(enum Colors color, enum Fonts font, const char *fmt, ...) {
+#include "solve.h"
+#include "my_printf.h"
+#include "print_errors.h"
+
+/*!
+ * @brief форматирует цвет и шрифт вывода
+ *
+ * @param color цвет вывода
+ * @param font шрифт вывода
+ * @param fmt строка
+ * @param ... аргументы
+ */
+void colorPrintf(Colors color, Fonts font, const char *fmt, ...) {
   va_list args;
   va_start(args, fmt);
   printf("\033[%d;%dm", color, font);
@@ -12,11 +23,3 @@ void colorPrintf(enum Colors color, enum Fonts font, const char *fmt, ...) {
   printf("\033[0m\n");
   va_end(args);
 }
-
-// прочитать про submodules, в общем сделать
-
-// и свой ассерт, сделать его дефайном, который будет принимать условие bool и также будет принимать макросы
-// описывающее номер строки, имя файла и функцию
-// assert main.cpp: main() error on 16 line
-// надо будет короче выводить еще саму строку в которой ошибка
-// FILE* fopen
